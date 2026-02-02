@@ -1,41 +1,4 @@
-# kRaft - Water-Based Skyblock Plugin
-
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/ImFriendlyy/kRaft)
-[![Minecraft Version](https://img.shields.io/badge/minecraft-1.21.8-blue)](https://papermc.io/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-
-**kRaft** is a modern water-based skyblock plugin for Minecraft 1.21.8 (Paper/Leaf). Players start on floating rafts in an endless ocean world filled with coral reefs and marine life.
-
-## 📋 Features
-
-### Core Features
-- 🌊 **Ocean World**: Entire world is an ocean biome with coral reefs and marine fauna
-- 🏝️ **Floating Rafts**: Custom schematic-based islands that spawn on water
-- 👥 **Team System**: Support for owners, co-owners, and members
-- 🔒 **Protection**: Full island protection with customizable flags
-- 📦 **Pre-Generation**: Pool of pre-generated islands for instant assignment
-- 🌐 **Multi-Language**: Full Russian and English localization
-- 💾 **Flexible Storage**: JSON, SQLite, or MySQL database options
-- ⚡ **High Performance**: Async operations and optimized grid-based protection
-
-### Island Management
-- Create and manage personal floating rafts
-- Invite players to join your island
-- Promote members to co-owners
-- Set custom spawn points
-- Visit other players' islands
-- Full permission system with roles
-
-### Protection System
-- Block break/place protection
-- PvP toggle per island
-- Chest access control
-- Visitor permissions
-- Spawn protection radius
-- Entity damage protection
-- **Water damage system**: Configurable negative effects when players enter water
-
-## 🚀 Quick Start
+## Quick Start
 
 ### Requirements
 - **Server**: Paper 1.21.8 or Leaf 1.21.8
@@ -75,7 +38,7 @@
 
 3. Restart the server - the raft world will be created automatically!
 
-## 📖 Commands
+## Commands
 
 ### Player Commands
 
@@ -110,66 +73,6 @@
 | `/raft flag set <player> <flag> <value>` | Set raft flags | `raft.admin.flag.set` |
 | `/raft reload` | Reload configuration | `raft.admin.reload` |
 
-## ⚙️ Configuration
-
-### config.yml
-
-```yaml
-# Language (ru or en)
-language: en
-
-# World settings
-world:
-  name: "raft_world"
-  water_level: 62
-  biome: OCEAN
-
-# Island settings
-island:
-  size: 100          # Size of each island cell
-  distance: 150      # Distance between islands
-  auto_create: true  # Create island if pool is empty
-
-# Schematic settings
-schematics:
-  folder: "plugins/kRaft/schematics"
-  default: "default.schem"
-
-# Pre-generation
-pregen:
-  enabled: true
-  count: 10  # Islands to keep in pool
-
-# Database (json, sqlite, or mysql)
-database:
-  type: "sqlite"
-  sqlite:
-    file: "plugins/kRaft/database.db"
-
-# Default flags
-default_flags:
-  pvp: false
-  allow_visit: true
-  chest_access: false
-  build: false
-  spawn_protected: 5
-
-# Water damage system
-water_damage:
-  enabled: true      # Enable water damage
-  delay: 1.5         # Seconds before damage starts
-  damage: 4.0        # Damage per second (4.0 = 2 hearts)
-  effects:           # Potion effects to apply
-    - BLINDNESS
-    - CONFUSION      # Nausea
-
-# Global spawn (for /raft eject)
-global_spawn:
-  world: "world"
-  x: 0.0
-  y: 64.0
-  z: 0.0
-```
 
 ### Island Flags
 
@@ -181,7 +84,7 @@ global_spawn:
 | `build` | boolean | Allow visitors to build | false |
 | `spawn_protected` | integer | Protection radius around spawn | 5 |
 
-## 👥 Roles & Permissions
+## Roles & Permissions
 
 ### Island Roles
 
@@ -210,7 +113,7 @@ global_spawn:
 - Cannot access chests by default
 - Can visit if `allow_visit` is true
 
-## 🗄️ Database
+## Database
 
 kRaft supports three storage types:
 
@@ -238,7 +141,7 @@ To migrate between database types:
 3. Restart - data will be migrated automatically
 4. Verify data and delete old storage
 
-## 🔌 Developer API
+## Developer API
 
 kRaft provides a full API for other plugins. See [API.md](API.md) for complete documentation.
 
@@ -264,7 +167,7 @@ islandManager.createIsland(playerUUID, playerName).thenAccept(island -> {
 });
 ```
 
-## 🌍 Localization
+## Localization
 
 kRaft is fully localized in:
 - 🇷🇺 Russian (`ru.yml`)
@@ -277,51 +180,5 @@ To add a new language:
 3. Set `language: <code>` in config.yml
 4. Reload the plugin
 
-## 🛠️ Building from Source
-
-```bash
-git clone https://github.com/ImFriendlyy/kRaft.git
-cd kRaft
-mvn clean package
-```
-
-The compiled JAR will be in `target/kRaft-1.0.0-SNAPSHOT.jar`
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/ImFriendlyy/kRaft/issues)
-- **Documentation**: [Wiki](https://github.com/ImFriendlyy/kRaft/wiki)
-- **Discord**: Coming soon!
-
-## 🙏 Credits
-
-- **Author**: ImFriendly
-- **WorldEdit**: sk89q and contributors
-- **Paper**: PaperMC team
-
-## 📈 Statistics
-
-- 50+ Java source files
-- 18+ commands implemented
-- 2 languages supported
-- 3 database backends
-- Full protection system
-- Async operations
-
----
 
 Made with ❤️ for the Minecraft community
